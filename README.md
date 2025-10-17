@@ -1,70 +1,105 @@
-# Getting Started with Create React App
+# 员工绩效考核系统 with RAG AI智能分析
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+一个现代化的员工绩效管理系统，集成了真实的RAG AI智能分析功能。
 
-## Available Scripts
+## 🚀 功能特色
 
-In the project directory, you can run:
+- **📊 员工绩效数据管理**：直观的表格展示员工绩效信息
+- **🤖 真实RAG AI分析**：基于OpenAI GPT-3.5-turbo的智能问答
+- **📱 响应式设计**：支持桌面和移动设备
+- **🔄 智能备用系统**：API不可用时自动切换
+- **⚡ 实时状态监控**：API连接状态实时显示
 
-### `npm start`
+## 🛠️ 技术栈
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **前端**：React 19.2.0
+- **AI模型**：OpenAI GPT-3.5-turbo
+- **HTTP客户端**：Axios
+- **样式**：CSS3 + 响应式设计
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📦 安装和运行
 
-### `npm test`
+### 1. 克隆项目
+```bash
+git clone https://github.com/ZhengjieQian/employee-performance-ai.git
+cd employee-performance-ai
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 2. 安装依赖
+```bash
+npm install
+```
 
-### `npm run build`
+### 3. 配置API密钥
+创建 `.env` 文件并添加你的OpenAI API密钥：
+```bash
+# 在项目根目录创建 .env 文件
+echo "REACT_APP_OPENAI_API_KEY=你的API密钥" > .env
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 4. 启动项目
+```bash
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+访问 `http://localhost:3000` 查看应用。
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🔧 API配置
 
-### `npm run eject`
+### 获取OpenAI API密钥
+1. 访问 [OpenAI官网](https://platform.openai.com/)
+2. 注册/登录账户
+3. 进入API Keys页面
+4. 创建新的API密钥
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 配置方法
+在项目根目录创建 `.env` 文件：
+```
+REACT_APP_OPENAI_API_KEY=你的API密钥
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 💡 使用说明
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### AI智能分析
+在右侧AI助手区域，你可以询问：
+- "分析一下技术部的整体表现"
+- "谁是最优秀的员工？"
+- "各部门的绩效分布情况如何？"
+- "给出一些提升团队绩效的建议"
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 状态指示器
+- ✅ **真实AI已连接**：使用OpenAI API
+- ⚠️ **使用模拟AI**：API未配置或不可用
+- ❌ **错误信息**：显示具体错误原因
 
-## Learn More
+## 📁 项目结构
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```
+src/
+├── components/          # React组件
+├── config/             # 配置文件
+│   └── api.js         # API配置
+├── services/           # 服务层
+│   └── aiService.js   # AI服务
+├── App.js             # 主应用组件
+├── App.css            # 样式文件
+└── index.js           # 入口文件
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🔒 安全说明
 
-### Code Splitting
+- API密钥通过环境变量配置，不会提交到代码仓库
+- 项目包含完整的错误处理机制
+- 支持API调用失败时的自动降级
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 📄 许可证
 
-### Analyzing the Bundle Size
+MIT License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🤝 贡献
 
-### Making a Progressive Web App
+欢迎提交Issue和Pull Request！
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 📞 联系方式
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+如有问题，请通过GitHub Issues联系。
